@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  springboot-app:
+    build: .
+    container_name: guess-the-song
+    image: guess-the-song-app:latest
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    restart: unless-stopped
