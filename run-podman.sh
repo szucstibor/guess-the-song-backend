@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -e
 
+echo "Killing previous instance"
+podman stop guess-the-song-backend
+
 echo "Building Spring Boot JAR..."
 ./mvnw clean package -DskipTests
 
